@@ -2,3 +2,5 @@ env
 sms-spam-detection-main.zip
 .ipynb_checkpoints
 sms-spam-detection-main
+*.h5
+*.pkl
