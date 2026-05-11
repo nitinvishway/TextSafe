@@ -1,3 +1,4 @@
+﻿
 import streamlit as st
 import pickle
 import numpy as np
@@ -17,12 +18,13 @@ import requests
 try:
     from deepfake_model import load_deepfake_model
 except ImportError:
-    st.error("deepfake_model.py not found. Please ensure the file exists in your directory.")
+    st.error("deepfake_model.py not found. Please ensure the file exists in 
+your directory.")
 
 # Set page configuration
 st.set_page_config(
     page_title="TextSafe & DeepFake Detector",
-    page_icon="🛡️",
+    page_icon="ðŸ›¡ï¸",
     layout="wide"
 )
 
@@ -37,16 +39,19 @@ def load_spam_model():
 
 # Function to download video from URL
 def download_from_url(url, output_path):
-    """Download video from various platforms including YouTube, Facebook, Instagram, etc."""
+    """Download video from various platforms including YouTube, Facebook, 
+Instagram, etc."""
     try:
         # Check if it's a YouTube URL
-        youtube_regex = r'(?:https?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=)?([^\s&]+)'
+        youtube_regex = r'(?:https?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\
+/(?:watch\?v=)?([^\s&]+)'
         match = re.match(youtube_regex, url)
         
         if match:
             # Use pytube for YouTube videos
             yt = YouTube(url)
-            stream = yt.streams.filter(progressive=True, file_extension='mp4').order_by('resolution').desc().first()
+            stream = yt.streams.filter(progressive=True, 
+file_extension='mp4').order_by('resolution').desc().first()
             stream.download(filename=output_path)
             return True, yt.title
         
@@ -113,7 +118,8 @@ def preprocess_image(image, target_size=(224, 224)):
 def main():
     # Sidebar for navigation
     st.sidebar.title("Navigation")
-    page = st.sidebar.radio("Choose a detector:", ["SMS Spam Detector", "DeepFake Detector"])
+    page = st.sidebar.radio("Choose a detector:", ["SMS Spam Detector", 
+"DeepFake Detector"])
     
     # Load models
     spam_model, vectorizer = load_spam_model()
@@ -137,7 +143,8 @@ def main():
 # SMS Spam Detection function
 def sms_spam_detector(model, vectorizer):
     st.title("TextSafe: SMS Spam Detector")
-    st.markdown("Detect if your SMS is spam or ham (not spam) using machine learning!")
+    st.markdown("Detect if your SMS is spam or ham (not spam) using machine 
+learning!")
 
     # Text input
     message = st.text_area("Enter your message here:", height=150)
@@ -190,22 +197,25 @@ def sms_spam_detector(model, vectorizer):
                 # Interpretation
                 st.subheader("Interpretation:")
                 if spam_prob > 0.8:
-                    st.warning("⚠️ This message has strong spam indicators.")
+                    st.warning("âšï¸ This message has strong spam 
+indicators.")
                 elif spam_prob > 0.5:
-                    st.warning("⚠️ This message has some spam indicators.")
+                    st.warning("âš ï¸ This message has some spam indicators.")
                 elif ham_prob > 0.8:
-                    st.info("✅ This message appears to be legitimate.")
+                    st.info("âœ… This message appears to be legitimate.")
                 else:
-                    st.info("🤔 This message has mixed indicators.")
+                    st.info("ðŸ¤” This message has mixed indicators.")
         else:
             st.warning("Please enter a message to analyze.")
 
     # Add information about the model
     with st.expander("About SMS Spam Detection"):
         st.markdown("""
-            This feature uses a Multinomial Naive Bayes classifier trained on SMS messages to identify spam.
+            This feature uses a Multinomial Naive Bayes classifier trained on 
+SMS messages to identify spam.
             
-            The model analyzes text patterns and features to determine if a message is likely spam or legitimate.
+            The model analyzes text patterns and features to determine if a 
+message is likely spam or legitimate.
             
             **How it works:**
             - Enter your SMS message in the text area
@@ -218,21 +228,24 @@ def deepfake_detector(model):
     st.title("DeepFake Detector")
     st.markdown("Detect if media has been artificially manipulated.")
     
-    st.info("This detector uses a specialized ResNeXt-LSTM deep learning model to identify manipulated media.")
+    st.info("This detector uses a specialized ResNeXt-LSTM deep learning model 
+to identify manipulated media.")
     
     # Create tabs for different input methods
     tab1, tab2 = st.tabs(["Upload File", "Enter URL"])
     
     with tab1:
         # File uploader for image/video
-        uploaded_file = st.file_uploader("Choose an image or video file", type=["jpg", "jpeg", "png", "mp4", "avi"])
+        uploaded_file = st.file_uploader("Choose an image or video file", 
+type=["jpg", "jpeg", "png", "mp4", "avi"])
         
         if uploaded_file is not None:
             process_uploaded_file(uploaded_file, model)
     
     with tab2:
         # URL input for online videos
-        url = st.text_input("Enter video URL (YouTube, Facebook, Twitter, etc.)")
+        url = st.text_input("Enter video URL (YouTube, Facebook, Twitter, 
+etc.)")
         
         if url:
             st.subheader("Analyzing video from URL")
@@ -262,7 +275,8 @@ def deepfake_detector(model):
                     os.rmdir(temp_dir)
                 else:
                     st.error(f"Failed to download video: {message}")
-                    st.warning("Please check that the URL is valid and accessible.")
+                    st.warning("Please check that the URL is valid and 
+accessible.")
                     
                     # Show supported platforms
                     st.info("""
@@ -270,7 +284,8 @@ def deepfake_detector(model):
                         - YouTube
                         - Direct video links (.mp4, .avi, etc.)
                         
-                        Note: Some social media platforms restrict video downloading.
+                        Note: Some social media platforms restrict video 
+downloading.
                     """)
 
     # Add information about deepfake detection
@@ -280,11 +295,18 @@ def deepfake_detector(model):
             
             Our deepfake detector combines two powerful architectures:
             
-            1. **ResNeXt**: A convolutional neural network that excels at spatial feature extraction, detecting visual inconsistencies that might indicate manipulation.
+            1. **ResNeXt**: A convolutional neural network that excels at 
+spatial feature extraction, detecting visual inconsistencies that might 
+indicate manipulation.
             
-            2. **LSTM (Long Short-Term Memory)**: A recurrent neural network that analyzes temporal patterns across video frames, capturing the subtle inconsistencies in facial movements and expressions that often appear in deepfakes.
+            2. **LSTM (Long Short-Term Memory)**: A recurrent neural network 
+that analyzes temporal patterns across video frames, capturing the subtle 
+inconsistencies in facial movements and expressions that often appear in 
+deepfakes.
             
-            This combination is particularly effective for video analysis, as it can identify both spatial anomalies in individual frames and temporal inconsistencies across the video sequence.
+            This combination is particularly effective for video analysis, as 
+it can identify both spatial anomalies in individual frames and temporal 
+inconsistencies across the video sequence.
             
             **What it detects:**
             - Facial inconsistencies
@@ -308,8 +330,10 @@ def deepfake_detector(model):
 def process_uploaded_file(uploaded_file, model):
     # Check if model is loaded
     if model is None:
-        st.error("DeepFake detection model not loaded. Please ensure the model file exists.")
-        st.warning("Since the model is missing, we'll show a demo of how the detector would work.")
+        st.error("DeepFake detection model not loaded. Please ensure the model 
+file exists.")
+        st.warning("Since the model is missing, we'll show a demo of how the 
+detector would work.")
         
         # Display uploaded content
         file_type = uploaded_file.type
@@ -331,8 +355,10 @@ def process_uploaded_file(uploaded_file, model):
         
         elif file_type.startswith('video'):
             st.video(uploaded_file)
-            st.info("Video analysis would analyze frames for manipulation signatures.")
-            st.warning("This is a demonstration only. Actual video analysis requires the proper model.")
+            st.info("Video analysis would analyze frames for manipulation 
+signatures.")
+            st.warning("This is a demonstration only. Actual video analysis 
+requires the proper model.")
     
     else:
         # Actual model implementation
@@ -372,7 +398,8 @@ def process_uploaded_file(uploaded_file, model):
 
 # Helper function to process video files
 def process_video_file(video_path, model):
-    with st.spinner("Analyzing video with ResNeXt-LSTM model (this may take a while)..."):
+    with st.spinner("Analyzing video with ResNeXt-LSTM model (this may take a 
+while)..."):
         # Extract frames
         frames = extract_frames(video_path)
         
@@ -387,7 +414,8 @@ def process_video_file(video_path, model):
             
             display_results(real_score, fake_score, "video")
         else:
-            st.error("Failed to extract frames from video. Please try a different video format.")
+            st.error("Failed to extract frames from video. Please try a 
+different video format.")
 
 # Helper function to display analysis results
 def display_results(real_score, fake_score, media_type, is_demo=False):
@@ -408,14 +436,19 @@ def display_results(real_score, fake_score, media_type, is_demo=False):
     # Interpretation
     st.subheader("Interpretation:")
     if fake_score > 0.7:
-        st.error(f"⚠️ This {media_type} shows strong indicators of being manipulated.")
+        st.error(f"âšï¸ This {media_type} shows strong indicators of being 
+manipulated.")
     elif fake_score > 0.5:
-        st.warning(f"⚠️ This {media_type} shows some indicators of being manipulated.")
+        st.warning(f"âšï¸ This {media_type} shows some indicators of being 
+manipulated.")
     else:
-        st.success(f"✅ This {media_type} appears to be authentic.")
+        st.success(f"âœ… This {media_type} appears to be authentic.")
     
     if is_demo:
-        st.info("Note: This is a simulated result for demonstration purposes only.")
+        st.info("Note: This is a simulated result for demonstration purposes 
+only.")
 
 if __name__ == "__main__":
     main()
+
+
